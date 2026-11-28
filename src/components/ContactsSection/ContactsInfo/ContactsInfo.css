@@ -33,9 +33,12 @@
     }
 }
 
+.contacts__links a {
+    text-decoration: none;
+}
+
 .contacts__link {
     align-items: center;
-    text-decoration: none;
 }
 
 .contacts__link--github   { --accent-color: var(--green); }

@@ -22,36 +22,30 @@ export default function ContactsInfo() {
 
             <div className="flex-col gap-3 contacts__links">
                 <div className="window window__shadow default-transition contacts__link--github">
-                    <div className="window__inner">
-                        <ContactsInfoLink
-                            icon={FaGithub}
-                            title="Github"
-                            subtitle="@MaSStiK"
-                            link="https://github.com/MaSStiK"
-                        />
-                    </div>
+                    <ContactsInfoLink
+                        Icon={FaGithub}
+                        title="Github"
+                        subtitle="@MaSStiK"
+                        link="https://github.com/MaSStiK"
+                    />
                 </div>
                 <div className="window window__shadow default-transition contacts__link--telegram">
-                    <div className="window__inner">
-                        <ContactsInfoLink
-                            icon={FaTelegramPlane}
-                            accentColor="var(--blue)"
-                            title="Telegram"
-                            subtitle="@MaSStiK"
-                            link="https://t.me/MaSStiK"
-                        />
-                    </div>
+                    <ContactsInfoLink
+                        Icon={FaTelegramPlane}
+                        accentColor="var(--blue)"
+                        title="Telegram"
+                        subtitle="@MaSStiK"
+                        link="https://t.me/MaSStiK"
+                    />
                 </div>
                 <div className="window window__shadow default-transition contacts__link--gmail">
-                    <div className="window__inner">
-                        <ContactsInfoLink
-                            icon={FaEnvelope}
-                            accentColor="var(--red)"
-                            title="Gmail"
-                            subtitle="masstik.dev@gmail.com"
-                            link="mailto:masstik.dev@gmail.com"
-                        />
-                    </div>
+                    <ContactsInfoLink
+                        Icon={FaEnvelope}
+                        accentColor="var(--red)"
+                        title="Gmail"
+                        subtitle="masstik.dev@gmail.com"
+                        link="mailto:masstik.dev@gmail.com"
+                    />
                 </div>
             </div>
         </div>
