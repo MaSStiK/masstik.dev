@@ -4,10 +4,7 @@
 
 header {
     width: 100%;
-    height: var(--header-height);
     padding: 0 var(--gap-4);
-    justify-content: space-evenly;
-    align-items: center;
 
     position: fixed;
     top: 0;
@@ -16,6 +13,14 @@ header {
 
     background-color: var(--bg-header);
     border-bottom: 1px solid var(--border-dark);
+}
+
+.header__content {
+    width: min(1400px, 100%);
+    height: var(--header-height);
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
 }
 
 .header__title span {

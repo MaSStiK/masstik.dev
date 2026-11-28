@@ -12,17 +12,18 @@ export default function ContactsForm() {
             <div className="window__header">
                 <span className="font-console text-gray">{`// send-message.sh`}</span>
             </div>
-            <div className="window__inner">
+            <form className="window__inner">
                 <div className="flex-col gap-2">
-                    <label htmlFor="username">
+                    <label htmlFor="nickname">
                         <span>$</span> {locale.contacts.form.name}
                     </label>
                     <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="username"
                         className="text-input"
+                        id="nickname"
+                        type="text"
+                        name="nickname"
+                        placeholder="nickname"
+                        autoComplete="name"
                         required
                     />
                 </div>
@@ -32,11 +33,12 @@ export default function ContactsForm() {
                         <span>$</span> {locale.contacts.form.email}
                     </label>
                     <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="your@gmail.com"
                         className="text-input"
+                        id="email"
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        placeholder="your@gmail.com"
                     />
                 </div>
 
@@ -45,9 +47,9 @@ export default function ContactsForm() {
                         <span>$</span> {locale.contacts.form.message}
                     </label>
                     <textarea
+                        className="text-input"
                         id="message"
                         name="message"
-                        className="text-input"
                         placeholder={locale.contacts.form.messagePlaceholder}
                         rows={5}
                         required
@@ -61,7 +63,7 @@ export default function ContactsForm() {
                     <Send size={16}/>
                     {locale.contacts.form.send}
                 </button>
-            </div>
+            </form>
         </div>
     )
 }
