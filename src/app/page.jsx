@@ -13,8 +13,8 @@ export default function HomePage() {
                 <Hero />
                 <Projects />
                 <Contacts />
+                <Footer />
             </main>
-            <Footer />
         </>
     )
 }

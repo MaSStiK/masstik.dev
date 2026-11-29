@@ -1,9 +1,33 @@
-:root {
-    --footer-height: 50px;
+footer {
+    width: 100%;
+    padding: var(--gap-4);
+
+    background-color: var(--bg-header);
+    border-top: 1px solid var(--border-dark);
+
+    margin-top: 64px;
 }
 
-footer {
-    height: var(--footer-height);
-    padding: var(--gap-4);
-    background-color: var(--bg-header);
+.footer__content {
+    width: min(1400px, 100%);
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+
+    & div:last-of-type span {
+        text-align: right;
+    }
+
+    & div > span:first-of-type {
+        font-size: var(--fs-medium);
+    }
+
+    & div > span {
+        font-size: var(--fs-tiny);
+    }
+
+    & span a {
+        color: inherit;
+        font-size: var(--fs-tiny);
+    }
 }
