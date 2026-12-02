@@ -85,6 +85,12 @@ const en = {
             messagePlaceholder: "Hello! I have a project idea...",
             send: "Send message"
         }
+    },
+    footer: {
+        builtWith: "Built with",
+        colorsInspiredBy: "Colors inspired by VS Code & Monokai Pro",
+        backToTop: "Back to top",
+        sourceCode: "Source code"
     }
 }
 

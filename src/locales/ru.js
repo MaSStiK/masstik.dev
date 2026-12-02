@@ -85,6 +85,12 @@ const ru = {
             messagePlaceholder: "Привет! У меня есть идея для проекта...",
             send: "Отправить сообщение"
         }
+    },
+    footer: {
+        builtWith: "Создано с помощью",
+        colorsInspiredBy: "Цвета вдохновлены палитрами VS Code и Monokai Pro",
+        backToTop: "Наверх",
+        sourceCode: "Исходный код"
     }
 }
 

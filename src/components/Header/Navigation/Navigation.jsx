@@ -60,7 +60,7 @@ export default function Navigation() {
                         {locale.header.nav.projects}
                     </Link>
                 </li>
-                <li>
+                {/* <li>
                     <Link
                         href="/"
                         className="default-transition"
@@ -69,7 +69,7 @@ export default function Navigation() {
                     >
                         {locale.header.nav.stack}
                     </Link>
-                </li>
+                </li> */}
                 <li>
                     <Link
                         href="/"
