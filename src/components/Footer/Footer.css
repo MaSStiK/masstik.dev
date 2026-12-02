@@ -18,16 +18,37 @@ footer {
         text-align: right;
     }
 
+    & span a {
+        color: inherit;
+        font-size: var(--fs-tiny);
+    }
+
+    & div span {
+        font-size: var(--fs-tiny);
+    }
+
     & div > span:first-of-type {
         font-size: var(--fs-medium);
     }
 
-    & div > span {
-        font-size: var(--fs-tiny);
-    }
+    & button {
+        outline: 1px solid #00000000;
+        outline-offset: 4px;
+        border-radius: 4px;
+        transition: outline-color 0.15s ease;
 
-    & span a {
-        color: inherit;
-        font-size: var(--fs-tiny);
+        & span {
+            font-size: var(--fs-medium);
+        }
+
+        @media (hover: hover) {
+            &:is(:hover, :focus-visible) {
+                outline-color: var(--green);
+            }
+        }
+
+        &:active {
+            outline-color: var(--green);
+        }
     }
 }
