@@ -7,7 +7,7 @@ const projectsData = [
         extension: "html",
         title: "Punkt B - Личный кабинет",
         type: "commercial",
-        status: "archived",
+        status: "completed",
         role: "Frontend",
         stack: ["Vanilla JS", "jQuery", "Moment.js"]
     },
@@ -67,7 +67,7 @@ const projectsData = [
         extension: "html",
         title: "Тестирование навыков",
         type: "educational",
-        status: "archived",
+        status: "completed",
         role: "Frontend",
         stack: ["Vanilla JS", "jQuery", "IMask.js", "Figma"]
     },
@@ -77,7 +77,7 @@ const projectsData = [
         extension: "html",
         title: "Колесо Фортуны",
         type: "educational",
-        status: "archived",
+        status: "completed",
         role: "Frontend",
         stack: ["Vanilla JS", "jQuery", "IMask.js", "Figma"]
     },
@@ -87,7 +87,7 @@ const projectsData = [
         extension: "html",
         title: "Rocket Business",
         type: "test",
-        status: "archived",
+        status: "completed",
         role: "Frontend",
         stack: ["Vanilla JS", "Figma"]
     },
