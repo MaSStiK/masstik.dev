@@ -1,6 +1,6 @@
 import useLocale from "@/hooks/useLocale"
 
-// reference
+// Референс
 const aboutMe = {
     name: "Matvey",
     age: 22,

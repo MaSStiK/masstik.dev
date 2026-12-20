@@ -1,4 +1,7 @@
 const ru = {
+    seo: {
+        title: "MaSStiK - Веб-разработчик"
+    },
     header: {
         nav: {
             about_me: "Обо мне",

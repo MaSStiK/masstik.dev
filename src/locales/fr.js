@@ -1,4 +1,7 @@
 const fr = {
+    seo: {
+        title: "MaSStiK - Développeur web"
+    },
     header: {
         nav: {
             about_me: "À propos de moi",

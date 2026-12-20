@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import useLocale from "@/hooks/useLocale"
 
-// reference
+// Референс
 const info = {
     Status: "● open to work",
     Timezone: "UTC+3 (Moscow)",

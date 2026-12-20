@@ -81,6 +81,7 @@
     height: var(--size);
     border-radius: var(--size);
     background-color: var(--accent-color);
+    margin-bottom: 2px;
 }
 
 /* Описание проекта */

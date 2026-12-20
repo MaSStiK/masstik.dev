@@ -1,4 +1,7 @@
 const en = {
+    seo: {
+        title: "MaSStiK - Web Developer"
+    },
     header: {
         nav: {
             about_me: "About me",

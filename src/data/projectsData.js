@@ -1,11 +1,11 @@
 import projectDescriptions from "@/locales/projectDescriptions"
+import { LANGUAGES, BASE_LANGUAGE } from "@/utils/InitialLanguage"
 
 const projectsData = [
     {
         slug: "punkt-b",
         githubRepo: "punkt-b",
         extension: "html",
-        title: "Punkt B - Личный кабинет",
         type: "commercial",
         status: "completed",
         role: "Frontend",
@@ -15,7 +15,6 @@ const projectsData = [
         slug: "preparation-for-exams",
         githubRepo: "preparation-for-exams",
         extension: "html",
-        title: "Сайт преподавателя",
         type: "commercial",
         status: "archived",
         role: "Frontend",
@@ -25,7 +24,6 @@ const projectsData = [
         slug: "hedgehog-rp",
         githubRepo: "hedgehog-rp-legacy",
         extension: "jsx",
-        title: "Hedgehog RP",
         type: "personal",
         status: "completed",
         role: "Fullstack",
@@ -35,7 +33,6 @@ const projectsData = [
         slug: "map.hedgehog-rp",
         githubRepo: "map.hedgehog-rp",
         extension: "jsx",
-        title: "Hedgehog RP Map",
         type: "personal",
         status: "completed",
         role: "Frontend",
@@ -45,7 +42,6 @@ const projectsData = [
         slug: "tv.hedgehog-rp",
         githubRepo: "tv.hedgehog-rp",
         extension: "jsx",
-        title: "Hedgehog RP TV",
         type: "personal",
         status: "completed",
         role: "Fullstack",
@@ -55,7 +51,6 @@ const projectsData = [
         slug: "red-chat",
         githubRepo: "red-chat",
         extension: "jsx",
-        title: "Red Chat",
         type: "personal",
         status: "paused",
         role: "Fullstack",
@@ -65,7 +60,6 @@ const projectsData = [
         slug: "skills-testing",
         githubRepo: "skills-testing-public",
         extension: "html",
-        title: "Тестирование навыков",
         type: "educational",
         status: "completed",
         role: "Frontend",
@@ -75,7 +69,6 @@ const projectsData = [
         slug: "fortune-wheel",
         githubRepo: "fortune-wheel-public",
         extension: "html",
-        title: "Колесо Фортуны",
         type: "educational",
         status: "completed",
         role: "Frontend",
@@ -85,18 +78,28 @@ const projectsData = [
         slug: "rocket-business",
         githubRepo: "rocket-business",
         extension: "html",
-        title: "Rocket Business",
         type: "test",
         status: "completed",
         role: "Frontend",
         stack: ["Vanilla JS", "Figma"]
-    },
+    }
 ]
 
+// Добавление изображений и локализации проектов
 projectsData.forEach(project => {
+    const { title, description } = projectDescriptions[project.slug] ?? {}
+
     project.preview = `/projects/${project.slug}/preview.png`
     project.favicon = `/projects/${project.slug}/favicon.png`
-    project.description = projectDescriptions[project.slug] ?? null
+
+    project.title = {}
+    project.description = {}
+
+    // Используем базовый язык при отсутствии перевода
+    LANGUAGES.forEach(language => {
+        project.title[language] = title?.[language] ?? title?.[BASE_LANGUAGE] ?? project.slug
+        project.description[language] = description?.[language] ?? description?.[BASE_LANGUAGE] ?? ""
+    })
 })
 
 export default projectsData

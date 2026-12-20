@@ -2,7 +2,7 @@ import projectsData from "@/data/projectsData"
 import categories from "@/data/categories"
 
 // Формирование массива из файлов категории
-const createProjectFiles = category => {
+function createProjectFiles(category) {
     return projectsData.filter(project => project.type === category)
         .map(project => ({
             type: "file",

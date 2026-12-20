@@ -7,15 +7,14 @@ import {
 } from "./metadata"
 
 import JotaiProvider from "@/components/JotaiProvider"
-import getInitialLanguage from "@/utils/InitialLanguage"
+import { getInitialLanguage, BASE_LANGUAGE } from "@/utils/InitialLanguage"
 import getProjects from "@/utils/getProjects"
 
 import "@/app/styles/style.css"
 
-export const metadata = _metadata
 export const viewport = _viewport
 
-export default async function RootLayout({ children }) {
+async function getLanguage() {
     const cookieStore = await cookies()
     const headersList = await headers()
 
@@ -24,8 +23,17 @@ export default async function RootLayout({ children }) {
 
     // Получаем язык браузера при первом посещении
     const acceptLanguage = headersList.get("accept-language")
-    const language = getInitialLanguage(savedLanguage, acceptLanguage)
+    return getInitialLanguage(savedLanguage, acceptLanguage)
+}
 
+// Генерация метаданных на выбранном языке
+export async function generateMetadata() {
+    const language = await getLanguage()
+    return _metadata[language] ?? _metadata[BASE_LANGUAGE]
+}
+
+export default async function RootLayout({ children }) {
+    const language = await getLanguage()
     const projects = await getProjects()
 
     return (
