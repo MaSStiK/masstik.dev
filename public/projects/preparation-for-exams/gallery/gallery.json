@@ -1,0 +1,48 @@
+
+[
+    {
+        "type": "image",
+        "file": "01.png",
+        "descriptions": {
+            "en": "Information section and contact form",
+            "ru": "Информационный блок и форма связи",
+            "fr": "Section d'information et formulaire de contact"
+        }
+    },
+    {
+        "type": "image",
+        "file": "02.png",
+        "descriptions": {
+            "en": "About section",
+            "ru": "Блок о преподавателе",
+            "fr": "Section de présentation"
+        }
+    },
+    {
+        "type": "image",
+        "file": "03.png",
+        "descriptions": {
+            "en": "Service cards",
+            "ru": "Карточки услуг",
+            "fr": "Cartes des services"
+        }
+    },
+    {
+        "type": "image",
+        "file": "04.png",
+        "descriptions": {
+            "en": "Reviews and FAQ accordion",
+            "ru": "Отзывы и FAQ-аккордеон",
+            "fr": "Avis et accordéon FAQ"
+        }
+    },
+    {
+        "type": "image",
+        "file": "05.png",
+        "descriptions": {
+            "en": "Contact form and footer",
+            "ru": "Контактная форма и футер",
+            "fr": "Formulaire de contact et pied de page"
+        }
+    }
+]

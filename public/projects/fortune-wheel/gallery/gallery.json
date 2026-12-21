@@ -1,0 +1,56 @@
+[
+    {
+        "type": "image",
+        "file": "01.png",
+        "descriptions": {
+            "en": "Information section",
+            "ru": "Информационный блок",
+            "fr": "Section d'information"
+        }
+    },
+    {
+        "type": "image",
+        "file": "02.png",
+        "descriptions": {
+            "en": "Prize catalog",
+            "ru": "Каталог призов",
+            "fr": "Catalogue des prix"
+        }
+    },
+    {
+        "type": "image",
+        "file": "03.png",
+        "descriptions": {
+            "en": "Registration form",
+            "ru": "Форма регистрации",
+            "fr": "Formulaire d'inscription"
+        }
+    },
+    {
+        "type": "image",
+        "file": "04.png",
+        "descriptions": {
+            "en": "Interactive prize wheel",
+            "ru": "Интерактивное колесо призов",
+            "fr": "Roue des prix interactive"
+        }
+    },
+    {
+        "type": "image",
+        "file": "05.png",
+        "descriptions": {
+            "en": "Prize result screen",
+            "ru": "Экран результата розыгрыша",
+            "fr": "Écran de résultat du tirage"
+        }
+    },
+    {
+        "type": "image",
+        "file": "06.png",
+        "descriptions": {
+            "en": "Course catalog",
+            "ru": "Каталог курсов",
+            "fr": "Catalogue des formations"
+        }
+    }
+]

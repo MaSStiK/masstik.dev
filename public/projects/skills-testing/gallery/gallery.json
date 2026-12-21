@@ -1,0 +1,107 @@
+[
+    {
+        "type": "separator",
+        "title": {
+            "en": "Home page",
+            "ru": "Главная страница",
+            "fr": "Page d'accueil"
+        }
+    },
+    {
+        "type": "image",
+        "file": "01.png",
+        "descriptions": {
+            "en": "Information section",
+            "ru": "Информационный блок",
+            "fr": "Section d'information"
+        }
+    },
+    {
+        "type": "image",
+        "file": "02.png",
+        "descriptions": {
+            "en": "Participant leaderboard",
+            "ru": "Рейтинг участников",
+            "fr": "Classement des participants"
+        }
+    },
+    {
+        "type": "image",
+        "file": "03.png",
+        "descriptions": {
+            "en": "Registration form",
+            "ru": "Форма регистрации",
+            "fr": "Formulaire d'inscription"
+        }
+    },
+    {
+        "type": "separator",
+        "title": {
+            "en": "Skills assessment",
+            "ru": "Тестирование навыков",
+            "fr": "Évaluation des compétences"
+        }
+    },
+    {
+        "type": "image",
+        "file": "04.png",
+        "descriptions": {
+            "en": "Test introduction",
+            "ru": "Введение в тестирование",
+            "fr": "Introduction au test"
+        }
+    },
+    {
+        "type": "image",
+        "file": "05.png",
+        "descriptions": {
+            "en": "Test question",
+            "ru": "Вопрос тестирования",
+            "fr": "Question du test"
+        }
+    },
+    {
+        "type": "separator",
+        "title": {
+            "en": "Test results",
+            "ru": "Результаты тестирования",
+            "fr": "Résultats du test"
+        }
+    },
+    {
+        "type": "image",
+        "file": "06.png",
+        "descriptions": {
+            "en": "Personal results",
+            "ru": "Личные результаты",
+            "fr": "Résultats personnels"
+        }
+    },
+    {
+        "type": "image",
+        "file": "07.png",
+        "descriptions": {
+            "en": "Participant leaderboard",
+            "ru": "Рейтинг участников",
+            "fr": "Classement des participants"
+        }
+    },
+    {
+        "type": "image",
+        "file": "08.png",
+        "descriptions": {
+            "en": "Additional resources and feedback",
+            "ru": "Дополнительные материалы и обратная связь",
+            "fr": "Ressources complémentaires et avis"
+        }
+    },
+    {
+        "type": "image",
+        "file": "09.png",
+        "descriptions": {
+            "en": "Promotional section",
+            "ru": "Промо-блок",
+            "fr": "Section promotionnelle"
+        }
+    }
+]

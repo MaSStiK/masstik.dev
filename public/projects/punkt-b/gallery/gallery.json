@@ -1,5 +1,13 @@
 [
     {
+        "type": "separator",
+        "title": {
+            "en": "Dashboard",
+            "ru": "Личный кабинет",
+            "fr": "Espace personnel"
+        }
+    },
+    {
         "type": "image",
         "file": "01.png",
         "descriptions": {
