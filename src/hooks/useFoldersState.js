@@ -1,3 +1,4 @@
+import { useCallback } from "react"
 import { atom, useAtom } from "jotai"
 import categories from "@/data/categories"
 
@@ -22,12 +23,17 @@ export default function useFoldersState() {
     }
 
     // Ручная установка состояния
-    const setFolderOpen = (category, isOpen) => {
-        setFoldersState(prev => ({
-            ...prev,
-            [category]: isOpen
-        }))
-    }
+    const setFolderOpen = useCallback((category, isOpen) => {
+        setFoldersState(prev => {
+            // Пропускаем обновление, если состояние папки не изменилось
+            if (prev[category] === isOpen) return prev
+
+            return {
+                ...prev,
+                [category]: isOpen
+            }
+        })
+    }, [setFoldersState])
 
     return {
         foldersState,

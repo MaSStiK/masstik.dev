@@ -66,6 +66,20 @@ button {
     }
 }
 
+/* Фиолетовая кнопка */
+.button--purple {
+    --button-default: var(--purple);
+    --button-default-hover: color-mix(in srgb, var(--purple) 85%, transparent);
+
+    color: var(--black);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-small);
+
+    & svg {
+        stroke: var(--black);
+    }
+}
+
 /* Обводка при табуляции */
 :is(a, button, .button):focus-visible { outline: 2px solid var(--yellow); }
 

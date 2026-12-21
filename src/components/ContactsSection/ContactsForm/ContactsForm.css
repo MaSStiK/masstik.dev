@@ -1,4 +1,4 @@
-/* Консоль дл отправки информации */
+/* Консоль для отправки информации */
 .contacts__console {
     flex: 1;
     display: flex;
@@ -23,23 +23,5 @@
 }
 
 .contacts__console button[type="submit"] {
-    background-color: var(--purple);
-    color: var(--black);
-    font-weight: var(--fw-bold);
-    font-size: 14px;
     margin-top: auto;
-
-    & svg {
-        stroke: var(--black);
-    }
-
-    @media (hover: hover) {
-        &:is(:hover, :focus-visible) {
-            background-color: color-mix(in srgb, var(--purple) 85%, transparent);
-        }
-    }
-
-    &:active {
-        background-color: color-mix(in srgb, var(--purple) 85%, transparent);
-    }
 }

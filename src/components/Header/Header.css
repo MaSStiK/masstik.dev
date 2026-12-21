@@ -23,12 +23,14 @@ header {
     margin: 0 auto;
 }
 
-.header__title span {
-    font-family: var(--font-console);
-    font-size: var(--fs-xlarge);
+.header__title {
+    gap: var(--gap-2);
+    align-items: center;
 
-    &:nth-of-type(2) {
-        margin: 0 4px;
+    & span {
+        height: fit-content;
+        font-family: var(--font-console);
+        font-size: var(--fs-xlarge);
     }
 }
 

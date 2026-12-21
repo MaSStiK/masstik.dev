@@ -23,13 +23,38 @@ async function getLanguage() {
 
     // Получаем язык браузера при первом посещении
     const acceptLanguage = headersList.get("accept-language")
+
     return getInitialLanguage(savedLanguage, acceptLanguage)
 }
 
 // Генерация метаданных на выбранном языке
 export async function generateMetadata() {
     const language = await getLanguage()
-    return _metadata[language] ?? _metadata[BASE_LANGUAGE]
+    const metadata = _metadata[language] ?? _metadata[BASE_LANGUAGE]
+
+    return {
+        ...metadata,
+
+        // Иконки сайта
+        icons: {
+            icon: [
+                {
+                    url: "/favicon.ico",
+                    type: "image/x-icon"
+                },
+                {
+                    url: "/icon.svg",
+                    type: "image/svg+xml",
+                    sizes: "any"
+                }
+            ],
+            apple: {
+                url: "/apple-icon.png",
+                sizes: "180x180",
+                type: "image/png"
+            }
+        }
+    }
 }
 
 export default async function RootLayout({ children }) {
@@ -42,7 +67,7 @@ export default async function RootLayout({ children }) {
             className={`${comfortaa.variable} ${balsamiqSans.variable}`}
         >
             <body>
-                <JotaiProvider language={language} projects={projects} >
+                <JotaiProvider language={language} projects={projects}>
                     {children}
                 </JotaiProvider>
             </body>

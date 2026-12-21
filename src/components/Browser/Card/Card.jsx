@@ -14,7 +14,7 @@ export default function Card({
         if (activeProjectSlug === project.slug) return
         setActiveProjectSlug(project.slug)
     }
-    
+
     return (
         <button
             className="card"
@@ -30,8 +30,13 @@ export default function Card({
                     fill
                 />
                 <span className="card__image-meta">
-                    <span>{project.year}</span>
-                    <span>·</span>
+                    {project.year && (
+                        <>
+                            <span>{project.year}</span>
+                            <span>·</span>
+                        </>
+                    )}
+
                     <span>{project.role}</span>
                 </span>
             </div>

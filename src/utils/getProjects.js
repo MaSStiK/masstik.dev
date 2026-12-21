@@ -3,20 +3,28 @@ import getProjectGallery from "@/utils/getProjectGallery"
 
 // Получение списка репозиториев GitHub
 async function getGithubProjects() {
-    const response = await fetch(
-        "https://api.github.com/users/MaSStiK/repos?per_page=100",
-        {
-            next: {
-                revalidate: 3600
+    try {
+        const response = await fetch(
+            "https://api.github.com/users/MaSStiK/repos?per_page=100",
+            {
+                next: {
+                    revalidate: 3600
+                },
+                signal: AbortSignal.timeout(5000)
             }
+        )
+
+        if (!response.ok) {
+            throw new Error(`GitHub API error: ${response.status}`)
         }
-    )
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch GitHub repositories")
+        const repos = await response.json()
+
+        return Array.isArray(repos) ? repos : []
+    } catch (error) {
+        console.warn("Failed to fetch GitHub repositories:", error.message)
+        return []
     }
-
-    return response.json()
 }
 
 // Получение списка проектов

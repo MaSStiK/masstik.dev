@@ -1,0 +1,36 @@
+/* Страница ошибки 404 */
+.not-found {
+    min-height: 100dvh;
+    padding: var(--gap-5);
+}
+
+/* Окно ошибки */
+.not-found__window {
+    width: min(460px, 100%);
+}
+
+/* Содержимое окна */
+.not-found__content {
+    align-items: center;
+    text-align: center;
+    gap: var(--gap-4);
+    padding: var(--gap-8);
+
+    & p {
+        font-size: var(--fs-small);
+        line-height: 1.6;
+    }
+}
+
+/* Код ошибки */
+.not-found__code {
+    font-size: 80px;
+    font-weight: var(--fw-bold);
+    line-height: 1;
+}
+
+/* Кнопка возврата на главную страницу */
+.not-found__button {
+    margin-top: var(--gap-3);
+    padding: 0 var(--gap-4);
+}

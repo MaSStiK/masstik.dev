@@ -8,7 +8,7 @@ export default function ContactsForm() {
     const locale = useLocale()
     
     return (
-        <div className="window window__shadow contacts__console">
+        <div className="window window-shadow contacts__console">
             <div className="window__header">
                 <span className="font-console text-gray">{`// send-message.sh`}</span>
             </div>
@@ -57,7 +57,7 @@ export default function ContactsForm() {
                 </div>
 
                 <button
-                    className="button default-transition"
+                    className="button button--purple default-transition"
                     type="submit"
                 >
                     <Send size={16}/>

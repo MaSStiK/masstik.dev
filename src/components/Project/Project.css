@@ -55,8 +55,8 @@
         color: var(--dark-gray);
     }
 
-    /* Последний элемент на новую строку */
-    & span:last-child {
+    /* Дата последнего обновления на новую строку */
+    & .project__last-updated {
         flex-basis: 100%;
     }
 }

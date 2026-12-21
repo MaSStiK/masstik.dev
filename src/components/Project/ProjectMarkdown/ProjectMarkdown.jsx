@@ -1,3 +1,4 @@
+import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -8,6 +9,7 @@ import useLocale from "@/hooks/useLocale"
 import useLanguage from "@/hooks/useLanguage"
 import getProjectReadme from "@/utils/getProjectReadme"
 import getHeadingId from "@/utils/getHeadingId"
+import scrollToElement from "@/utils/scrollToElement"
 
 import Loader from "@/components/Loader/Loader"
 import ProjectMarkdownNav from "./ProjectMarkdownNav/ProjectMarkdownNav"
@@ -18,6 +20,7 @@ import "./ProjectMarkdown.css"
 export default function ProjectMarkdown({ githubRepo, setIsGalleryOpen }) {
     const locale = useLocale()
     const language = useLanguage()
+    const pathname = usePathname()
     const contentRef = useRef(null)
 
     const [markdown, setMarkdown] = useState("")
@@ -104,12 +107,19 @@ export default function ProjectMarkdown({ githubRepo, setIsGalleryOpen }) {
         )
     }
 
+    // Открытие галереи и прокрутка к началу проекта
     function openGallery() {
         setIsGalleryOpen(true)
-        document.querySelector("#browser-content")?.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        })
+
+        if (pathname === "/") {
+            document.getElementById("browser-content")?.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            })
+            return
+        }
+
+        scrollToElement("page-top")
     }
 
     return (

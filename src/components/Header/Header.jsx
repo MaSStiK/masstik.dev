@@ -1,4 +1,5 @@
 "use client"
+import Image from "next/image"
 import { HardDrive } from "lucide-react";
 import useLocale from "@/hooks/useLocale"
 import LanguageSwitcher from "./LanguageSwitcher/LanguageSwitcher"
@@ -12,11 +13,15 @@ export default function Header() {
     return (
         <header>
             <div className="flex-row header__content">
-                <span className="header__title">
-                    <span className="text-gray">{"<"}</span>
-                    <span className="text-red">MaSStiK<span className="text-orange">.dev</span></span>
-                    <span className="text-gray">{"/>"}</span>
-                </span>
+                <div className="flex-row header__title">
+                    <Image
+                        src="/icon.svg"
+                        alt="MaSStiK"
+                        width={50}
+                        height={50}
+                    />
+                    <span>MaSStiK <span className="text-purple">Dev</span></span>
+                </div>
 
                 <Navigation />
 

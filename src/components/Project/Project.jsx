@@ -95,11 +95,19 @@ export default function Project({ projectSlug }) {
                 </div>
 
                 <div className="project__meta">
-                    <span>📅 {locale.project.meta.createdAt} {project.year}</span>
+                    {project.year && (
+                        <span>📅 {locale.project.meta.createdAt} {project.year}</span>
+                    )}
+
                     <span>{getProjectStatus(project.status)}</span>
                     <span>🛠️ {project.role}</span>
                     <span>📂 ~/{project.type}/{project.slug}.{project.extension}</span>
-                    <span>🔄 {locale.project.meta.lastUpdated} {formatTimeAgo(project.lastUpdated, language)}</span>
+
+                    {project.lastUpdated && (
+                        <span className="project__last-updated">
+                            🔄 {locale.project.meta.lastUpdated} {formatTimeAgo(project.lastUpdated, language)}
+                        </span>
+                    )}
                 </div>
 
                 <div className="project__separator">

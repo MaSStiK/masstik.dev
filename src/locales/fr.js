@@ -2,6 +2,11 @@ const fr = {
     seo: {
         title: "MaSStiK - Développeur web"
     },
+    notFound: {
+        title: "Page introuvable",
+        description: "La page que vous recherchez n'existe pas ou a été supprimée",
+        backToHome: "Retour à l'accueil"
+    },
     header: {
         nav: {
             about_me: "À propos de moi",
@@ -55,12 +60,12 @@ const fr = {
     project: {
         meta: {
             createdAt: "Créé en",
-            lastUpdated: "Dernière mise à jour",
-            empty: "La galerie de ce projet n'a pas encore été mise en ligne"
+            lastUpdated: "Dernière mise à jour"
         },
         gallery: {
             open: "Ouvrir la galerie",
-            close: "Fermer la galerie"
+            close: "Fermer la galerie",
+            empty: "La galerie de ce projet n'a pas encore été mise en ligne"
         },
         status: {
             completed: "Terminé",

@@ -2,6 +2,11 @@ const en = {
     seo: {
         title: "MaSStiK - Web Developer"
     },
+    notFound: {
+        title: "Page not found",
+        description: "The page you are looking for doesn't exist or has been deleted",
+        backToHome: "Back to home"
+    },
     header: {
         nav: {
             about_me: "About me",

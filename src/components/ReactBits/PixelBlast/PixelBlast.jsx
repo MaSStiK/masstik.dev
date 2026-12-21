@@ -258,7 +258,7 @@ void main(){
       vec2 pos = uClickPos[i];
       if (pos.x < 0.0) continue;
       float cellPixelSize = 8.0 * pixelSize;
-      vec2 cuv = (((pos - uResolution * .5 - cellPixelSize * .5) / (uResolution))) * vec2(aspectRatio, 1.0);
+      vec2 cuv = (((pos - uResolution * .5 - cellPixelSize * .5) / uResolution)) * vec2(aspectRatio, 1.0);
       float t = max(uTime - uClickTimes[i], 0.0);
       float r = distance(uv, cuv);
       float waveR = speed * t;
@@ -331,42 +331,38 @@ const PixelBlast = ({
   const speedRef = useRef(speed);
 
   const threeRef = useRef(null);
-  const prevConfigRef = useRef(null);
+
+  // Освобождение ресурсов при размонтировании и пересоздании рендерера
+  useEffect(() => {
+    return () => {
+      threeRef.current?.dispose();
+      threeRef.current = null;
+    };
+  }, [antialias, liquid, noiseAmount]);
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+
     speedRef.current = speed;
-    const needsReinitKeys = ["antialias", "liquid", "noiseAmount"];
-    const cfg = { antialias, liquid, noiseAmount };
-    let mustReinit = false;
-    if (!threeRef.current) mustReinit = true;
-    else if (prevConfigRef.current) {
-      for (const k of needsReinitKeys)
-        if (prevConfigRef.current[k] !== cfg[k]) {
-          mustReinit = true;
-          break;
-        }
-    }
-    if (mustReinit) {
-      if (threeRef.current) {
-        const t = threeRef.current;
-        t.resizeObserver?.disconnect();
-        cancelAnimationFrame(t.raf);
-        t.quad?.geometry.dispose();
-        t.material.dispose();
-        t.composer?.dispose();
-        t.renderer.dispose();
-        t.renderer.forceContextLoss();
-        if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
-        threeRef.current = null;
-      }
+
+    if (!threeRef.current) {
       const canvas = document.createElement("canvas");
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias,
-        alpha: true,
-        powerPreference: "high-performance"
-      });
+      let renderer;
+
+      // Создание рендерера с обработкой недоступности WebGL
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias,
+          alpha: true,
+          powerPreference: "high-performance"
+        });
+      } catch {
+        console.warn("WebGL is unavailable. PixelBlast disabled.");
+        return;
+      }
+
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -411,7 +407,10 @@ const PixelBlast = ({
         const w = container.clientWidth || 1;
         const h = container.clientHeight || 1;
         renderer.setSize(w, h, false);
-        uniforms.uResolution.value.set(renderer.domElement.width, renderer.domElement.height);
+        uniforms.uResolution.value = new THREE.Vector2(
+          renderer.domElement.width,
+          renderer.domElement.height
+        );
         if (threeRef.current?.composer)
           threeRef.current.composer.setSize(renderer.domElement.width, renderer.domElement.height);
         uniforms.uPixelSize.value = pixelSize * renderer.getPixelRatio();
@@ -521,21 +520,34 @@ const PixelBlast = ({
         raf = requestAnimationFrame(animate);
       };
       raf = requestAnimationFrame(animate);
+
       threeRef.current = {
         renderer,
-        scene,
-        camera,
-        material,
-        timer,
-        clickIx: 0,
         uniforms,
-        resizeObserver: ro,
-        raf,
-        quad,
-        timeOffset,
+        clickIx: 0,
         composer,
         touch,
-        liquidEffect
+        liquidEffect,
+
+        // Остановка анимации и освобождение ресурсов WebGL
+        dispose() {
+          cancelAnimationFrame(raf);
+          ro.disconnect();
+
+          canvas.removeEventListener("pointerdown", onPointerDown);
+          canvas.removeEventListener("pointermove", onPointerMove);
+
+          timer.dispose();
+          quadGeom.dispose();
+          material.dispose();
+          composer?.dispose();
+          touch?.texture.dispose();
+
+          renderer.dispose();
+          renderer.forceContextLoss();
+
+          canvas.remove();
+        }
       };
     } else {
       const t = threeRef.current;
@@ -553,28 +565,13 @@ const PixelBlast = ({
       if (transparent) t.renderer.setClearAlpha(0);
       else t.renderer.setClearColor(0x000000, 1);
       if (t.liquidEffect) {
-        const uStrength = t.liquidEffect;
+        const uStrength = t.liquidEffect.uniforms.get("uStrength");
         if (uStrength) uStrength.value = liquidStrength;
         const uFreq = t.liquidEffect.uniforms.get("uFreq");
         if (uFreq) uFreq.value = liquidWobbleSpeed;
       }
       if (t.touch) t.touch.radiusScale = liquidRadius;
     }
-    prevConfigRef.current = cfg;
-    return () => {
-      if (threeRef.current && mustReinit) return;
-      if (!threeRef.current) return;
-      const t = threeRef.current;
-      t.resizeObserver?.disconnect();
-      cancelAnimationFrame(t.raf);
-      t.quad?.geometry.dispose();
-      t.material.dispose();
-      t.composer?.dispose();
-      t.renderer.dispose();
-      t.renderer.forceContextLoss();
-      if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
-      threeRef.current = null;
-    };
   }, [
     antialias,
     liquid,

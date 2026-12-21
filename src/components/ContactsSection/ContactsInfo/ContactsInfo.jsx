@@ -14,14 +14,14 @@ export default function ContactsInfo() {
             <h2>{locale.contacts.header}</h2>
             <span className="contacts__info-text">{locale.contacts.description}</span>
 
-            <div className="window window__shadow">
+            <div className="window window-shadow">
                 <div className="window__inner">
                     <ContactsInfoCode />
                 </div>
             </div>
 
             <div className="flex-col gap-3 contacts__links">
-                <div className="window window__shadow default-transition contacts__link--github">
+                <div className="window window-shadow default-transition contacts__link--github">
                     <ContactsInfoLink
                         Icon={FaGithub}
                         title="Github"
@@ -29,7 +29,7 @@ export default function ContactsInfo() {
                         link="https://github.com/MaSStiK"
                     />
                 </div>
-                <div className="window window__shadow default-transition contacts__link--telegram">
+                <div className="window window-shadow default-transition contacts__link--telegram">
                     <ContactsInfoLink
                         Icon={FaTelegramPlane}
                         accentColor="var(--blue)"
@@ -38,7 +38,7 @@ export default function ContactsInfo() {
                         link="https://t.me/MaSStiK"
                     />
                 </div>
-                <div className="window window__shadow default-transition contacts__link--gmail">
+                <div className="window window-shadow default-transition contacts__link--gmail">
                     <ContactsInfoLink
                         Icon={FaEnvelope}
                         accentColor="var(--red)"
