@@ -81,9 +81,9 @@
         "type": "image",
         "file": "07.png",
         "descriptions": {
-            "en": "Participant leaderboard",
-            "ru": "Рейтинг участников",
-            "fr": "Classement des participants"
+            "en": "Leaderboard with user results",
+            "ru": "Рейтинг с результатами пользователя",
+            "fr": "Classement avec les résultats de l'utilisateur"
         }
     },
     {
@@ -99,9 +99,9 @@
         "type": "image",
         "file": "09.png",
         "descriptions": {
-            "en": "Promotional section",
-            "ru": "Промо-блок",
-            "fr": "Section promotionnelle"
+            "en": "Link to the Fortune Wheel project",
+            "ru": "Переход к проекту Колесо Фортуны",
+            "fr": "Lien vers le projet Roue de la Fortune"
         }
     }
 ]
